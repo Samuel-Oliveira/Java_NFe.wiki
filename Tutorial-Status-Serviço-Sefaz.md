@@ -3,13 +3,9 @@
 Função para consultar o Status de Serviço Da Sefaz.
 
        try {
-            // Carrega Lista De Certificado da Maquina
-	        List<Certificado> listaCertificados = CertificadoUtil.listaCertificados();
-            
-            //Inicia As Configurações             
-		    ConfiguracoesIniciaisNfe.iniciaConfiguracoes("52", "2", listaCertificados.get(0).getNome(),
-				"c:/sra/nfe/Config/NFeCacerts", "c:/sra/nfe/schemas" ,"3.10");
-			ConfiguracoesIniciaisNfe config = ConfiguracoesIniciaisNfe.getInstance();
+            //Inicia As Configurações
+            IniciaConfiguracoes(); //Veja Explicações Abaixo sobre este Método.            
+		    ConfiguracoesIniciaisNfe config = ConfiguracoesIniciaisNfe.getInstance();
 
 			TConsStatServ consStatServ = new TConsStatServ();
 			consStatServ.setTpAmb(config.getAmbiente());
@@ -26,10 +22,4 @@ Função para consultar o Status de Serviço Da Sefaz.
 			System.out.println("Erro:" + e.getMessage());
 		}
 
-### Para Iniciar as Configurações utilize os Parametros:
-- Codigo da UF 
-- Ambiente (1 - Produção, 2 - Homologação) 
-- Alias do certificado 
-- Localização do arquivo Cacert 
-- Pasta onde se encontra os Schemas XSD
-- Versão da NFE.
+### Deve-se iniciar as Configurações utilizando o Método explicado em -> https://github.com/Samuel-Oliveira/Java_NFe/wiki/Tutorial-Configura%C3%A7%C3%B5es-Nfe
