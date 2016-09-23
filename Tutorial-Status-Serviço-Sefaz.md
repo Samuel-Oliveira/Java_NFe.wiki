@@ -4,7 +4,6 @@ Função para consultar o Status de Serviço Da Sefaz.
 
        try {
             //Inicia As Configurações
-            //Inicia As Configurações
 			ConfiguracoesIniciaisNfe config = ConfiguracoesIniciaisNfe.iniciaConfiguracoes("52", "2",  CertificadoUtil.listaCertificados().get(0).getNome(), "C:\\SRA\\Nfe\\Schemas", "3.10");
 
 			TConsStatServ consStatServ = new TConsStatServ();
