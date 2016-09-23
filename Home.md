@@ -8,6 +8,7 @@ Meu nome é Samuel Oliveira, sou desenvolvedor Java a 5 Anos e atualmente trabal
 - Certificado Digital : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Certificado-Digital
 - Consulta Situação NFe : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Consulta-Situa%C3%A7%C3%A3o-Nfe
 - Consulta Destinatario : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Consulta-Destinat%C3%A1rio
+- Carta de Correção Eletrônica: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Carta-De-Corre%C3%A7%C3%A3o-Eletr%C3%B4nica
 - Manisfestação Nfe : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Manifesta%C3%A7%C3%A3o-Nfe
 - Status Serviço Sefaz: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Status-Servi%C3%A7o-Sefaz
 
