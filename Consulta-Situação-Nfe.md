@@ -1,7 +1,7 @@
 # **Situação Nfe**
 Função para consultar a Situação da NFe na Sefaz.
 
-                try {
+       try {
 			//Inicia As Configurações
 			ConfiguracoesIniciaisNfe config = ConfiguracoesIniciaisNfe.iniciaConfiguracoes("52", "2",  CertificadoUtil.listaCertificados().get(0).getNome(), "C:\\SRA\\Nfe\\Schemas","3.10");
 	
@@ -9,7 +9,7 @@ Função para consultar a Situação da NFe na Sefaz.
 			consSitNFe.setVersao(config.getVersaoNfe());
 			consSitNFe.setTpAmb(config.getAmbiente());
 			consSitNFe.setXServ("CONSULTAR");
-                        //Substitua os X Pela Chave que deseja Consultar
+            //Substitua os X Pela Chave que deseja Consultar
 			consSitNFe.setChNFe("XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX");
 	
 			TRetConsSitNFe retorno = Nfe.consultaXml(consSitNFe);
