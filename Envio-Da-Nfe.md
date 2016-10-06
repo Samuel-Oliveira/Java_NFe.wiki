@@ -36,6 +36,13 @@ Exemplo de Como Ficaria o Envio da NFe.
 			ide.setCMunFG("xxxxxx");
 			ide.setTpImp("1");
 			ide.setTpEmis("1");
+                        ide.setCDV(xxxx);
+		        ide.setTpAmb("2");
+		        ide.setFinNFe("1");
+		        ide.setIndFinal("1");
+		        ide.setIndPres("1");
+		        ide.setProcEmi("0");
+		        ide.setVerProc("XXX");
 			infNFe.setIde(ide);
 
 			Emit emit = new Emit();
