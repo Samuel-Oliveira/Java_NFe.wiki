@@ -4,9 +4,9 @@ Exemplo de Como Ficaria o Envio da NFe.
 
 		try {
 
-			// Inicia As Configurações
-			ConfiguracoesIniciaisNfe config = ConfiguracoesIniciaisNfe.iniciaConfiguracoes("52", "2",
-					CertificadoUtil.listaCertificados().get(0).getNome(), "C:\\SRA\\Nfe\\Schemas", "3.10");
+			//Inicia As Configurações
+			//Para Mais informações: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Configura%C3%A7%C3%B5es-Nfe
+			ConfiguracoesIniciaisNfe config = iniciaConfigurações();
 
 			TNFe nfe = new TNFe();
 			InfNFe infNFe = new InfNFe();
@@ -203,7 +203,8 @@ Exemplo de Como Ficaria o Envio da NFe.
 			enviNFe.getNFe().add(nfe);
 
 			// MOnta e Assina o XML
-			enviNFe = Nfe.montaNfe(enviNFe);
+			//Informe false para não fazer a validação do XML - Ganho De tempo.
+			enviNFe = Nfe.montaNfe(enviNFe,false);
 
 			// Envia a Nfe para a Sefaz
 			TRetEnviNFe retorno = Nfe.enviarNfe(enviNFe);
