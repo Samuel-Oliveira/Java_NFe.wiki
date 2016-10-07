@@ -14,6 +14,8 @@ Meu nome é Samuel Oliveira, sou desenvolvedor Java a 5 Anos e atualmente trabal
 - **Carta de Correção Eletrônica**: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Carta-De-Corre%C3%A7%C3%A3o-Eletr%C3%B4nica
 - **Manisfestação Nfe** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Manifesta%C3%A7%C3%A3o-Nfe
 - **Status Serviço Sefaz**: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Status-Servi%C3%A7o-Sefaz
+- **Envio da NFC-e**: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Envio-da-NFC-e
+- *QrCode NFC-e**: https://github.com/Samuel-Oliveira/Java_NFe/wiki/QrCode-NFC-e
 
 _Novidades em Breve!_
 
