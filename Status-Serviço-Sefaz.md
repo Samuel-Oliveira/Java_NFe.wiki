@@ -3,8 +3,9 @@
 Função para consultar o Status de Serviço Da Sefaz.
 
        try {
-            //Inicia As Configurações
-			ConfiguracoesIniciaisNfe config = ConfiguracoesIniciaisNfe.iniciaConfiguracoes("52", "2",  CertificadoUtil.listaCertificados().get(0).getNome(), "C:\\SRA\\Nfe\\Schemas", "3.10");
+			//Inicia As Configurações
+			//Para Mais informações: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Configura%C3%A7%C3%B5es-Nfe
+			ConfiguracoesIniciaisNfe config = iniciaConfigurações();
 
 			TConsStatServ consStatServ = new TConsStatServ();
 			consStatServ.setTpAmb(config.getAmbiente());
@@ -12,7 +13,8 @@ Função para consultar o Status de Serviço Da Sefaz.
 			consStatServ.setVersao(config.getVersaoNfe());
 			consStatServ.setXServ("STATUS");
 
-			TRetConsStatServ retorno = Nfe.statusServico(consStatServ);
+			//Informe false para não fazer a validação do XML - Ganho De tempo.
+			TRetConsStatServ retorno = Nfe.statusServico(consStatServ,false);
 			System.out.println("Status:" + retorno.getCStat());
 			System.out.println("Motivo:" + retorno.getXMotivo());
 			System.out.println("Data:" + retorno.getDhRecbto());
