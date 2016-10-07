@@ -3,9 +3,9 @@
 Função para Gerar a Carta De Correção Eletrônica.
 		
 		try{
-    //Inicia As Configurações
-	//Para Mais informações: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Configura%C3%A7%C3%B5es-Nfe
-    ConfiguracoesIniciaisNfe config = iniciaConfigurações();
+                                //Inicia As Configurações
+                                //Para Mais informações: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Configura%C3%A7%C3%B5es-Nfe
+                                ConfiguracoesIniciaisNfe config = iniciaConfigurações();
 				
 				//Substitua os X pelo Chave
 				String chave = "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
@@ -43,7 +43,7 @@ Função para Gerar a Carta De Correção Eletrônica.
 				evento.setInfEvento(infEvento);
 				envEvento.getEvento().add(evento);
 				
-        //Informe false para não fazer a validação do XML - Ganho De tempo.
+                                //Informe false para não fazer a validação do XML - Ganho De tempo.
 				br.inf.portalfiscal.nfe.schema.envcce.TRetEnvEvento retorno =  Nfe.cce(envEvento,false);
 				System.out.println("Status:" + retorno.getRetEvento().get(0).getInfEvento().getCStat());
 				System.out.println("Motivo:" + retorno.getRetEvento().get(0).getInfEvento().getXMotivo());
