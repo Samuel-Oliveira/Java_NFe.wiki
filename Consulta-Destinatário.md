@@ -5,7 +5,8 @@ Função para Consultar as Notas Emitidas para o CNPJ, já trazendo o xml das No
 
 		try{
 			//Inicia As Configurações
-			ConfiguracoesIniciaisNfe config = ConfiguracoesIniciaisNfe.iniciaConfiguracoes("52", "2",  CertificadoUtil.listaCertificados().get(1).getNome(), "C:\\SRA\\Nfe\\Schemas","3.10");
+			//Para Mais informações: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Configura%C3%A7%C3%B5es-Nfe
+			ConfiguracoesIniciaisNfe config = iniciaConfigurações();
 			
 			DistDFeInt distDFeInt = new DistDFeInt();
 			distDFeInt.setVersao("1.00");
@@ -19,7 +20,8 @@ Função para Consultar as Notas Emitidas para o CNPJ, já trazendo o xml das No
 			distNSU.setUltNSU("000000000000000");
 			distDFeInt.setDistNSU(distNSU);
 			
-			RetDistDFeInt retorno = Nfe.distribuicaoDfe(distDFeInt);
+			//Informe false para não fazer a validação do XML - Ganho De tempo.
+			RetDistDFeInt retorno = Nfe.distribuicaoDfe(distDFeInt,false);
 			System.out.println("Status:" + retorno.getCStat());
 			System.out.println("Motivo:" + retorno.getXMotivo());
 			System.out.println("NSU:" + retorno.getUltNSU());
