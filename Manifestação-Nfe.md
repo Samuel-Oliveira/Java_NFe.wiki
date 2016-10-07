@@ -4,7 +4,8 @@ Função para Manifestar a NFe Recebida na Sefaz.
 
         try{
 			//Inicia As Configurações
-			ConfiguracoesIniciaisNfe config = ConfiguracoesIniciaisNfe.iniciaConfiguracoes("52", "2",  CertificadoUtil.listaCertificados().get(0).getNome(), "C:\\SRA\\Nfe\\Schemas","3.10");
+			//Para Mais informações: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Configura%C3%A7%C3%B5es-Nfe
+			ConfiguracoesIniciaisNfe config = iniciaConfigurações();
 			
 			//Substituua os X Pela Chave da Nota que deseja Manifestar
 			String chave = "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
@@ -39,7 +40,8 @@ Função para Manifestar a NFe Recebida na Sefaz.
 			evento.setInfEvento(infEvento);
 			envEvento.getEvento().add(evento);
 			
-			br.inf.portalfiscal.nfe.schema.retEnvConfRecebto.TRetEnvEvento retorno =  Nfe.manifestacao(envEvento);
+			//Informe false para não fazer a validação do XML - Ganho De tempo.
+			br.inf.portalfiscal.nfe.schema.retEnvConfRecebto.TRetEnvEvento retorno =  Nfe.manifestacao(envEvento,false);
 			System.out.println("Status:" + retorno.getRetEvento().get(0).getInfEvento().getCStat());
 			System.out.println("Motivo:" + retorno.getRetEvento().get(0).getInfEvento().getXMotivo());
 			System.out.println("Data:" + retorno.getRetEvento().get(0).getInfEvento().getDhRegEvento());
