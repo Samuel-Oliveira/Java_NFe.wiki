@@ -2,15 +2,30 @@
 
 Para executar qualquer função NFe, deve-se inicializar as Configuração.
 
-        // Carrega Lista De Certificado da Maquina
-        List<Certificado> listaCertificados = CertificadoUtil.listaCertificados();
+## Certificado Digital do Repositorio Do Windows A1 e A3:
 
-        //Inicia As Configurações             
-        ConfiguracoesIniciaisNfe.iniciaConfiguracoes("52", "2", listaCertificados.get(0).getNome(),"C:/Schemas", "3.10");
+                public static ConfiguracoesIniciaisNfe iniciaConfigurações() throws NfeException {
+		// Certificado Windows
+		Certificado certificado = CertificadoUtil.listaCertificadosWindows().get(0);
+			
+		return ConfiguracoesIniciaisNfe.iniciaConfiguracoes("52", "2",
+				certificado, "C:\\SRA\\Nfe\\Schemas", "3.10");
+	}
+
+## Certificado Digital por Arquivo .pfx
+
+	public static ConfiguracoesIniciaisNfe iniciaConfigurações() throws NfeException {
+		// Certificado Arquivo, Parametros: -Caminho Certificado, - Senha
+		Certificado certificado = CertificadoUtil.certificadoPfx("c:/certificado/certificado.pfx", "123456");
+
+		return ConfiguracoesIniciaisNfe.iniciaConfiguracoes("52", "2",
+				certificado, "C:\\SRA\\Nfe\\Schemas", "3.10");
+	}
+
 
 ### Para Iniciar as Configurações utilize os Parametros:
 - Código da UF 
 - Ambiente (1 - Produção, 2 - Homologação) 
-- Alias do certificado 
+- Certificado
 - Caminho da pasta que se encontra os Schemas Xsd
 - Versão da NFE.
