@@ -3,9 +3,9 @@
 Função para Gerar a Carta De Correção Eletrônica.
 		
 		try{
-		//Inicia As Configurações
-		//Para Mais informações: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Configura%C3%A7%C3%B5es-Nfe
-		ConfiguracoesIniciaisNfe config = iniciaConfigurações();
+			//Inicia As Configurações
+			//Para Mais informações: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Configura%C3%A7%C3%B5es-Nfe
+			ConfiguracoesIniciaisNfe config = iniciaConfigurações();
 				
 				//Substitua os X pelo Chave
 				String chave = "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
