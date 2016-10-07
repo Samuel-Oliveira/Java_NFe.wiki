@@ -4,7 +4,8 @@ Função para Cancelar a NFE.
 
 	try{
 			//Inicia As Configurações
-			ConfiguracoesIniciaisNfe config = ConfiguracoesIniciaisNfe.iniciaConfiguracoes("52", "2",  CertificadoUtil.listaCertificados().get(0).getNome(), "C:\\SRA\\Nfe\\Schemas","3.10");
+	                //Para Mais informações: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Configura%C3%A7%C3%B5es-Nfe
+                        ConfiguracoesIniciaisNfe config = iniciaConfigurações();
 			
 			//Troque o X pela Chave
 			String chave = "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
@@ -44,7 +45,8 @@ Função para Cancelar a NFE.
 			eventoCancela.setInfEvento(infoEvento);
 			enviEvento.getEvento().add(eventoCancela);
 			
-			TRetEnvEvento retorno = Nfe.cancelarNfe(enviEvento);
+                        //Informe false para não fazer a validação do XML - Ganho De tempo. 
+			TRetEnvEvento retorno = Nfe.cancelarNfe(enviEvento,false);
 			System.out.println("Status:" + retorno.getRetEvento().get(0).getInfEvento().getCStat());
 			System.out.println("Motivo:" + retorno.getRetEvento().get(0).getInfEvento().getXMotivo());
 			System.out.println("Data:" + retorno.getRetEvento().get(0).getInfEvento().getDhRegEvento());
