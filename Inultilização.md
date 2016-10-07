@@ -4,7 +4,8 @@ Função para Inutilizar faixa de números da Nfe.
 
      try{
 		//Inicia As Configurações
-		ConfiguracoesIniciaisNfe config = ConfiguracoesIniciaisNfe.iniciaConfiguracoes("52", "2",  CertificadoUtil.listaCertificados().get(0).getNome(), "C:\\SRA\\Nfe\\Schemas","3.10");
+		//Para Mais informações: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Configura%C3%A7%C3%B5es-Nfe
+		ConfiguracoesIniciaisNfe config = iniciaConfigurações();
 		
 		//Troque X Pelo Id 
 		String id = "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
@@ -31,7 +32,8 @@ Função para Inutilizar faixa de números da Nfe.
 		infInut.setXJust("Teste na Inutilizacao da Nfe");
 		inutNFe.setInfInut(infInut);
 		
-		TRetInutNFe retorno = Nfe.inutilizacao(inutNFe);
+		//Informe false para não fazer a validação do XML - Ganho De tempo.
+		TRetInutNFe retorno = Nfe.inutilizacao(inutNFe,false);
 		br.inf.portalfiscal.nfe.schema.retinutnfe.TRetInutNFe.InfInut infRetorno = retorno.getInfInut();
 		System.out.println("Status:" + infRetorno.getCStat());
 		System.out.println("Motivo:" + infRetorno.getXMotivo());
