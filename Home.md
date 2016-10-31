@@ -16,6 +16,7 @@ Meu nome é Samuel Oliveira, sou desenvolvedor Java a 5 Anos e atualmente trabal
 - **Status Serviço Sefaz**: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Status-Servi%C3%A7o-Sefaz
 - **Envio da NFC-e**: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Envio-da-NFC-e
 - **QrCode NFC-e**: https://github.com/Samuel-Oliveira/Java_NFe/wiki/QrCode-NFC-e
+- **Proxy**: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Proxy
 
 _Novidades em Breve!_
 
