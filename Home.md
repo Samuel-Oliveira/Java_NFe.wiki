@@ -7,6 +7,7 @@ Meu nome é Samuel Oliveira, sou desenvolvedor Java a 5 Anos e atualmente trabal
 - **Configurações Nfe** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Configura%C3%A7%C3%B5es-Nfe
 - **Certificado Digital** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Certificado-Digital
 - **Envio da NFe** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Envio-Da-Nfe
+- **Envio Assincrono** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Envio-Assincrono
 - **Cancelamento** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Cancelamento
 - **Inutilização** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Inultiliza%C3%A7%C3%A3o
 - **Consulta Situação NFe** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Consulta-Situa%C3%A7%C3%A3o-Nfe
@@ -17,6 +18,7 @@ Meu nome é Samuel Oliveira, sou desenvolvedor Java a 5 Anos e atualmente trabal
 - **Envio da NFC-e**: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Envio-da-NFC-e
 - **QrCode NFC-e**: https://github.com/Samuel-Oliveira/Java_NFe/wiki/QrCode-NFC-e
 - **Proxy**: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Proxy
+
 
 _Novidades em Breve!_
 
