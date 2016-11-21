@@ -8,8 +8,8 @@ Para executar qualquer função NFe, deve-se inicializar as Configuração.
 		// Certificado Windows
 		Certificado certificado = CertificadoUtil.listaCertificadosWindows().get(0);
 			
-		return ConfiguracoesIniciaisNfe.iniciaConfiguracoes("52", "2",
-				certificado, "C:\\SRA\\Nfe\\Schemas", "3.10");
+		return ConfiguracoesIniciaisNfe.iniciaConfiguracoes(Estados.GO , ConstantesUtil.AMBIENTE.HOMOLOGACAO,
+				certificado, "C:\\SRA\\Nfe\\Schemas", ConstantesUtil.VERSAO.V3_10);
 	}
 
 ## Certificado Digital por Arquivo .pfx
