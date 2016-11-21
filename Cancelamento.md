@@ -2,6 +2,13 @@
 
 Função para Cancelar a NFE.
 
+	import br.inf.portalfiscal.nfe.schema.envEventoCancNFe.TEnvEvento;
+	import br.inf.portalfiscal.nfe.schema.envEventoCancNFe.TEvento;
+	import br.inf.portalfiscal.nfe.schema.envEventoCancNFe.TEvento.InfEvento;
+	import br.inf.portalfiscal.nfe.schema.envEventoCancNFe.TEvento.InfEvento.DetEvento;
+	import br.inf.portalfiscal.nfe.schema.envEventoCancNFe.TProcEvento;
+	import br.inf.portalfiscal.nfe.schema.envEventoCancNFe.TRetEnvEvento;
+
 	try{
 		//Inicia As Configurações
         //Para Mais informações: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Configura%C3%A7%C3%B5es-Nfe
@@ -46,7 +53,7 @@ Função para Cancelar a NFE.
 		enviEvento.getEvento().add(eventoCancela);
 		
                     //Informe false para não fazer a validação do XML - Ganho De tempo. 
-		TRetEnvEvento retorno = Nfe.cancelarNfe(enviEvento,false);
+		TRetEnvEvento retorno = Nfe.cancelarNfe(enviEvento,false, ConstantesUtil.NFE);
 		System.out.println("Status:" + retorno.getRetEvento().get(0).getInfEvento().getCStat());
 		System.out.println("Motivo:" + retorno.getRetEvento().get(0).getInfEvento().getXMotivo());
 		System.out.println("Data:" + retorno.getRetEvento().get(0).getInfEvento().getDhRegEvento());
