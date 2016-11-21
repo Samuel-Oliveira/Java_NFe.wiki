@@ -33,7 +33,7 @@ Função para Inutilizar faixa de números da Nfe.
 		inutNFe.setInfInut(infInut);
 		
 		//Informe false para não fazer a validação do XML - Ganho De tempo.
-		TRetInutNFe retorno = Nfe.inutilizacao(inutNFe,false);
+		TRetInutNFe retorno = Nfe.inutilizacao(inutNFe,false, ConstantesUtil.NFE);
 		br.inf.portalfiscal.nfe.schema.retinutnfe.TRetInutNFe.InfInut infRetorno = retorno.getInfInut();
 		System.out.println("Status:" + infRetorno.getCStat());
 		System.out.println("Motivo:" + infRetorno.getXMotivo());
