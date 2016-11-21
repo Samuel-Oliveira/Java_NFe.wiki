@@ -14,7 +14,7 @@ Função para consultar o Status de Serviço Da Sefaz.
 			consStatServ.setXServ("STATUS");
 
 			//Informe false para não fazer a validação do XML - Ganho De tempo.
-			TRetConsStatServ retorno = Nfe.statusServico(consStatServ,false);
+			TRetConsStatServ retorno = Nfe.statusServico(consStatServ,false, ConstantesUtil.NFE);
 			System.out.println("Status:" + retorno.getCStat());
 			System.out.println("Motivo:" + retorno.getXMotivo());
 			System.out.println("Data:" + retorno.getDhRecbto());
