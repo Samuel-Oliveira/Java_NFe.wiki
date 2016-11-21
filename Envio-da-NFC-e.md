@@ -15,7 +15,7 @@ try {
 			infNFe.setVersao(config.getVersaoNfe());
 			
 			Ide ide = new Ide();
-			ide.setCUF(config.getUf());
+			ide.setCUF(config.getEstado().getCodigoIbge());
 			
 			// Substitua X Pelo CNF
 			ide.setCNF(xxxx);
@@ -209,15 +209,15 @@ try {
 					total.getICMSTot().getVNF(), 
 					total.getICMSTot().getVICMS(),
 					Base64.getEncoder().encodeToString(enviNFe.getNFe().get(0).getSignature().getSignedInfo().getReference().getDigestValue()), 
-					xxxxx, 
-					xxxxx, 
-					"http://homolog.sefaz.go.gov.br/nfeweb/sites/nfce/danfeNFCe");
+					idToken, 
+					csc, 
+					WebServiceUtil.getUrl(ConstantesUtil.NFCE, ConstantesUtil.SERVICOS.URL_QRCODE));
 			InfNFeSupl infNFeSupl = new InfNFeSupl();
 			infNFeSupl.setQrCode(qrCode);
 			enviNFe.getNFe().get(0).setInfNFeSupl(infNFeSupl);
 			
 			// Envia a Nfe para a Sefaz
-			TRetEnviNFe retorno = Nfe.enviarNfe(enviNFe);
+			TRetEnviNFe retorno = Nfe.enviarNfe(enviNFe,ConstantesUtil.NFCE);
 			System.out.println("Status:" + retorno.getProtNFe().getInfProt().getCStat());
 			System.out.println("Motivo:" + retorno.getProtNFe().getInfProt().getXMotivo());
 			System.out.println("Data:" + retorno.getProtNFe().getInfProt().getDhRecbto());
