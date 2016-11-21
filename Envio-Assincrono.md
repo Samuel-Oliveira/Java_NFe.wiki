@@ -2,7 +2,7 @@
 
 Exemplo de Como Ficaria o Envio Assíncrono com Consulta de recibo:
 
-			TRetEnviNFe retorno = Nfe.enviarNfe(enviNFe);
+			TRetEnviNFe retorno = Nfe.enviarNfe(enviNFe, ConstantesUtil.NFE);
 			if(!retorno.getCStat().equals("103")){
 				throw new NfeException("Status:" + retorno.getCStat() + " - Motivo:" + retorno.getXMotivo());
 			}
