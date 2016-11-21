@@ -207,7 +207,7 @@ Exemplo de Como Ficaria o Envio da NFe.
 			enviNFe = Nfe.montaNfe(enviNFe,false);
 
 			// Envia a Nfe para a Sefaz
-			TRetEnviNFe retorno = Nfe.enviarNfe(enviNFe);
+			TRetEnviNFe retorno = Nfe.enviarNfe(enviNFe, ConstantesUtil.NFE);
 			System.out.println("Status:" + retorno.getProtNFe().getInfProt().getCStat());
 			System.out.println("Motivo:" + retorno.getProtNFe().getInfProt().getXMotivo());
 			System.out.println("Data:" + retorno.getProtNFe().getInfProt().getDhRecbto());
