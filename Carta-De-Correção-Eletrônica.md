@@ -44,7 +44,7 @@ Função para Gerar a Carta De Correção Eletrônica.
 				envEvento.getEvento().add(evento);
 				
 				//Informe false para não fazer a validação do XML - Ganho De tempo.
-				br.inf.portalfiscal.nfe.schema.envcce.TRetEnvEvento retorno =  Nfe.cce(envEvento,false);
+				br.inf.portalfiscal.nfe.schema.envcce.TRetEnvEvento retorno =  Nfe.cce(envEvento,false,  ConstantesUtil.NFE);
 				System.out.println("Status:" + retorno.getRetEvento().get(0).getInfEvento().getCStat());
 				System.out.println("Motivo:" + retorno.getRetEvento().get(0).getInfEvento().getXMotivo());
 				System.out.println("Data:" + retorno.getRetEvento().get(0).getInfEvento().getDhRegEvento());
