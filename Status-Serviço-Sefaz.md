@@ -9,7 +9,7 @@ Função para consultar o Status de Serviço Da Sefaz.
 
 			TConsStatServ consStatServ = new TConsStatServ();
 			consStatServ.setTpAmb(config.getAmbiente());
-			consStatServ.setCUF(config.getUf());
+			consStatServ.setCUF(config.getEstado().getCodigoIbge());
 			consStatServ.setVersao(config.getVersaoNfe());
 			consStatServ.setXServ("STATUS");
 
