@@ -11,7 +11,7 @@ Função para Consultar as Notas Emitidas para o CNPJ, já trazendo o xml das No
 			DistDFeInt distDFeInt = new DistDFeInt();
 			distDFeInt.setVersao("1.00");
 			distDFeInt.setTpAmb(config.getAmbiente());
-			distDFeInt.setCUFAutor(String.valueOf(config.getUf()));
+			distDFeInt.setCUFAutor(config.getEstado().getCodigoIbge());
 			//Substitua os X pelo CNPJ
 			distDFeInt.setCNPJ("XXXXXXXXXXXXXXXX");
 			
