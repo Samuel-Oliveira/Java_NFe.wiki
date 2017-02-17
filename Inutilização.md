@@ -1,4 +1,4 @@
-# **Inultilização**
+# **Inutilização**
 
 Função para Inutilizar faixa de números da Nfe.
 
