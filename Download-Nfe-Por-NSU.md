@@ -9,7 +9,7 @@ Função para Consultar as Notas Emitidas para o CNPJ, já trazendo o xml das No
 			ConfiguracoesIniciaisNfe config = iniciaConfigurações();
 			
 			DistDFeInt distDFeInt = new DistDFeInt();
-			distDFeInt.setVersao("1.00");
+			distDFeInt.setVersao("1.01");
 			distDFeInt.setTpAmb(config.getAmbiente());
 			distDFeInt.setCUFAutor(config.getEstado().getCodigoIbge());
 			//Substitua os X pelo CNPJ
