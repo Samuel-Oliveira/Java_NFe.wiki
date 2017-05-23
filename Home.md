@@ -6,6 +6,7 @@ Meu nome é Samuel Oliveira, sou desenvolvedor Java a 5 Anos e atualmente trabal
 
 - **Configurações Nfe** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Configura%C3%A7%C3%B5es-Nfe
 - **Certificado Digital** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Certificado-Digital
+- **Consulta Cadastro** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Consulta-Cadastro
 - **Envio da NFe** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Envio-Da-Nfe
 - **Envio comXML** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Envio-Com-XML
 - **Envio Assincrono** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Envio-Assincrono
