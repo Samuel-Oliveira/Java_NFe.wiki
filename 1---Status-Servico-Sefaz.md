@@ -1,7 +1,9 @@
 # **Status de Serviço**
 
 Função para consultar o Status de Serviço Da Sefaz.
+
 `
+
 import br.com.samuelweb.certificado.exception.CertificadoException;
 import br.com.samuelweb.nfe.Nfe;
 import br.com.samuelweb.nfe.dom.ConfiguracoesIniciaisNfe;
@@ -29,4 +31,5 @@ public class StatusServicoTeste {
     }
 
 }
+
 `
