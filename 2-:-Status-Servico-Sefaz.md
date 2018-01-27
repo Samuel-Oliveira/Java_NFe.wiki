@@ -19,8 +19,8 @@ Função para consultar o Status de Serviço Da Sefaz.
     
             try {
     
-                // Inicia As Configurações
-                ConfiguracoesIniciaisNfe config = Config.iniciaConfigurações(Estados.GO, ConstantesUtil.AMBIENTE.PRODUCAO);
+                // Inicia As Configurações - ver https://github.com/Samuel-Oliveira/Java_NFe/wiki/1-:-Configuracoes
+                Config.iniciaConfiguracoes();
     
                 TRetConsStatServ retorno = Nfe.statusServico(ConstantesUtil.NFE);
                 System.out.println("Status:" + retorno.getCStat());
