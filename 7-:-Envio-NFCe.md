@@ -2,7 +2,7 @@
 
 Exemplo de Envio da NFC-e.
 
-import br.com.samuelweb.certificado.exception.CertificadoException;
+    import br.com.samuelweb.certificado.exception.CertificadoException;
     import br.com.samuelweb.nfe.Nfe;
     import br.com.samuelweb.nfe.dom.Enum.StatusEnum;
     import br.com.samuelweb.nfe.exception.NfeException;
