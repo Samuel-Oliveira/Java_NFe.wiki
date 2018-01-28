@@ -2,7 +2,24 @@
 
 Exemplo de Envio Assíncrono com Consulta de recibo:
 
-        try{
+    import br.com.samuelweb.nfe.Nfe;
+    import br.com.samuelweb.nfe.dom.Enum.StatusEnum;
+    import br.com.samuelweb.nfe.exception.NfeException;
+    import br.com.samuelweb.nfe.util.ConstantesUtil;
+    import br.com.samuelweb.nfe.util.XmlUtil;
+    import br.inf.portalfiscal.nfe.schema_4.enviNFe.TRetEnviNFe;
+    import br.inf.portalfiscal.nfe.schema_4.retConsReciNFe.TRetConsReciNFe;
+    import javax.xml.bind.JAXBException;
+    
+    /**
+     * @author Samuel Oliveira
+     *
+     */
+    public class EnvioNfeAssincronoTeste {
+    
+        public static void main(String[] args) {
+
+        try {
                 ... 
                 // Faça a Montagem da Nfe normalmente. Exemplo: https://github.com/Samuel-Oliveira/Java_NFe/wiki/4-:-Envio-Nfe-Sincrono
 
