@@ -23,8 +23,8 @@
         public static void main(String[] args) {
     
             try {
-                // Inicia As Configurações
-                ConfiguracoesIniciaisNfe config = Config.iniciaConfigurações(Estados.GO, ConstantesUtil.AMBIENTE.PRODUCAO);
+                // Inicia As Configurações - ver https://github.com/Samuel-Oliveira/Java_NFe/wiki/1-:-Configuracoes
+                Config.iniciaConfiguracoes();
     
                 RetDistDFeInt retorno = consultaNsu();
     //			RetDistDFeInt retorno = consultaChave();
