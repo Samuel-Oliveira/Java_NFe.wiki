@@ -26,8 +26,8 @@ Função para Cancelar a NFe/NFCe.
     
             try {
     
-                // Inicia As Configurações
-                ConfiguracoesIniciaisNfe config = Config.iniciaConfigurações(Estados.SP, ConstantesUtil.AMBIENTE.PRODUCAO);
+                // Inicia As Configurações - ver https://github.com/Samuel-Oliveira/Java_NFe/wiki/1-:-Configuracoes
+                Config.iniciaConfiguracoes();
     
                 String chave = "XXX";
                 String protocolo = "XXX";
