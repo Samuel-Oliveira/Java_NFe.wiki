@@ -1,29 +1,22 @@
 # **Olá, Bem vindo a Wiki do Java-Nfe!**
 
-Meu nome é Samuel Oliveira, sou desenvolvedor Java a 5 Anos e atualmente trabalho como Gerente de Projetos em uma Software  House. Trabalho com NFE desde 2012 e criei o Java-Nfe com o objetivo de ajudar a comunidade no envio e geração da Nota fiscal Eletrônica. 
+Meu nome é Samuel Oliveira, sou desenvolvedor Java a 8 Anos e atualmente trabalho como Gerente de Projetos em uma Software  House. Trabalho com NFE desde 2012 e criei o Java-Nfe com o objetivo de ajudar a comunidade no envio e geração da Nota fiscal Eletrônica. 
 
 ## **Tutoriais**
 
-- **Configurações Nfe** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Configura%C3%A7%C3%B5es-Nfe
-- **Certificado Digital** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Certificado-Digital
-- **Consulta Cadastro** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Consulta-Cadastro
-- **Envio da NFe** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Envio-Da-Nfe
-- **Envio comXML** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Envio-Com-XML
-- **Envio Assincrono** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Envio-Assincrono
-- **Cancelamento** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Cancelamento
-- **Inutilização** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Inultiliza%C3%A7%C3%A3o
-- **Consulta Situação NFe** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Consulta-Situa%C3%A7%C3%A3o-Nfe
-- **Download Nfe Por NSU** :https://github.com/Samuel-Oliveira/Java_NFe/wiki/Download-Nfe-Por-NSU
-- **Download Nfe Por Chave** :https://github.com/Samuel-Oliveira/Java_NFe/wiki/Download-Nfe-Por-Chave
-- **Carta de Correção Eletrônica**: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Carta-De-Corre%C3%A7%C3%A3o-Eletr%C3%B4nica
-- **Manisfestação Nfe** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/Manifesta%C3%A7%C3%A3o-Nfe
-- **Status Serviço Sefaz**: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Status-Servi%C3%A7o-Sefaz
-- **Envio da NFC-e**: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Envio-da-NFC-e
-- **QrCode NFC-e**: https://github.com/Samuel-Oliveira/Java_NFe/wiki/QrCode-NFC-e
-- **Proxy**: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Proxy
-- **Contingência SCAN**: https://github.com/Samuel-Oliveira/Java_NFe/wiki/Conting%C3%AAncia-SCAN
-
-_Novidades em Breve!_
+- **01 - Configurações** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/01-:-Configuracoes
+- **02 - Status Serviço Sefaz** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/02-:-Status-Servico-Sefaz
+- **03 - Consulta Situação Nfe** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/03-:-Consulta-Situacao-Nfe
+- **04 - Envio Nfe Síncrono** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/04-:-Envio-Nfe-Sincrono
+- **05 - Envio Nfe Assíncrono** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/05-:-Envio-Nfe-Assincrono
+- **06 - Envio com Arquivo XML** :https://github.com/Samuel-Oliveira/Java_NFe/wiki/06-:-Envio-com--Arquivo-XML
+- **07 - Envio NFCe** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/07-:-Envio-NFCe
+- **08 - Cancelamento** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/08-:-Cancelamento
+- **09 - CCE** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/09-:-Carta-de-Correcao-Eletronica
+- **10 - Inutilização* : https://github.com/Samuel-Oliveira/Java_NFe/wiki/10-:-Inutilizacao
+- **11 - Manifestacao Nfe** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/11-:-Manifestacao-Nfe
+- **12 - Download Nfe (DistDfe)**: https://github.com/Samuel-Oliveira/Java_NFe/wiki/12-:-Download-Nfe-(DistDfe)
+- **13 - Consulta Cadastro** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/13-:-Consulta-Cadastro
 
 Qualquer Duvida e sugestão, sita-se a vontade para me escrever.
 
