@@ -48,3 +48,9 @@ Para Habilitar o Proxy, ao iniciar as configurações Adicione as Seguintes Linh
 
 		return config;
 	}
+
+# **Contingência Scan**
+
+Para Trabalhar com Contingência Scan, após iniciar as Configurações Set a Propriedade como True:
+
+			config.setContigenciaSCAN(true);
