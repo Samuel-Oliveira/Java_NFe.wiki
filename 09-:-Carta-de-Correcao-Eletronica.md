@@ -26,8 +26,8 @@ Função para Gerar a Carta De Correção Eletrônica.
     
             try {
     
-                // Inicia As Configurações
-                ConfiguracoesIniciaisNfe config = Config.iniciaConfigurações(Estados.GO,ConstantesUtil.AMBIENTE.HOMOLOGACAO);
+                // Inicia As Configurações - ver https://github.com/Samuel-Oliveira/Java_NFe/wiki/1-:-Configuracoes
+                Config.iniciaConfiguracoes();
     
                 String chave = "XXX";
                 String cnpj = "XXX";
