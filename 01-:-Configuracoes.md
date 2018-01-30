@@ -6,7 +6,7 @@ Para executar qualquer função NFe/NFce, deve-se inicializar as Configuração.
 
         public static ConfiguracoesIniciaisNfe iniciaConfigurações() throws NfeException {
 		// Certificado Windows
-		Certificado certificado = CertificadoUtil.listaCertificadosWindows().get(aliasCertificado);
+		Certificado certificado = CertificadoService.listaCertificadosWindows().get(aliasCertificado);
 			
 		return ConfiguracoesIniciaisNfe.iniciaConfiguracoes(Estados.GO , ConstantesUtil.AMBIENTE.HOMOLOGACAO,
 				certificado, "C:\\SRA\\Nfe\\Schemas");
@@ -16,7 +16,7 @@ Para executar qualquer função NFe/NFce, deve-se inicializar as Configuração.
 
 	public static ConfiguracoesIniciaisNfe iniciaConfigurações() throws NfeException {
 		// Certificado Arquivo, Parametros: -Caminho Certificado, - Senha
-		Certificado certificado = CertificadoUtil.certificadoPfx("c:/certificado/certificado.pfx", "123456");
+		Certificado certificado = CertificadoService.certificadoPfx("c:/certificado/certificado.pfx", "123456");
 
 		return ConfiguracoesIniciaisNfe.iniciaConfiguracoes(Estados.GO , ConstantesUtil.AMBIENTE.HOMOLOGACAO,
 				certificado, "C:\\SRA\\Nfe\\Schemas");
@@ -35,7 +35,7 @@ Para Habilitar o Proxy, ao iniciar as configurações Adicione as Seguintes Linh
 
 	public static ConfiguracoesIniciaisNfe iniciaConfigurações() throws NfeException {
 		// Certificado Arquivo, Parametros: -Caminho Certificado, - Senha
-		Certificado certificado = CertificadoUtil.certificadoPfx("c:/certificado/certificado.pfx", "123456");
+		Certificado certificado = CertificadoService.certificadoPfx("c:/certificado/certificado.pfx", "123456");
 
 		ConfiguracoesIniciaisNfe config = ConfiguracoesIniciaisNfe.iniciaConfiguracoes(Estados.GO , ConstantesUtil.AMBIENTE.HOMOLOGACAO,certificado, "C:\\SRA\\Nfe\\Schemas");
 
