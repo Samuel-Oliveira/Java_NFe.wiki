@@ -26,7 +26,7 @@ Função para Inutilizar faixa de números da Nfe.
                 String id = "XXXXX";
                 String motivo = "XXXX";
     
-                TRetInutNFe retorno = Nfe.inutilizacao(id, motivo, ConstantesUtil.NFE);
+                TRetInutNFe retorno = Nfe.inutilizacao(id, motivo, ConstantesUtil.NFE, true);
                 TRetInutNFe.InfInut infRetorno = retorno.getInfInut();
                 System.out.println("Status:" + infRetorno.getCStat());
                 System.out.println("Motivo:" + infRetorno.getXMotivo());
