@@ -68,12 +68,11 @@ Função para Cancelar a NFe/NFCe.
     
                 if (!StatusEnum.LOTE_EVENTO_PROCESSADO.getCodigo().equals(retorno.getCStat())) {
                     throw new NfeException("Status:" + retorno.getCStat() + " - Motivo:" + retorno.getXMotivo());
-    
                 }
     
                 if (!StatusEnum.EVENTO_VINCULADO.getCodigo().equals(retorno.getRetEvento().get(0).getInfEvento().getCStat())) {
-                throw new NfeException("Status:" + retorno.getRetEvento().get(0).getInfEvento().getCStat() + " - Motivo:" + retorno.getRetEvento().get(0).getInfEvento().getXMotivo());
-            }
+                    throw new NfeException("Status:" + retorno.getRetEvento().get(0).getInfEvento().getCStat() + " - Motivo:" + retorno.getRetEvento().get(0).getInfEvento().getXMotivo());
+                }
     
                 System.out.println("Status:" + retorno.getRetEvento().get(0).getInfEvento().getCStat());
                 System.out.println("Motivo:" + retorno.getRetEvento().get(0).getInfEvento().getXMotivo());
