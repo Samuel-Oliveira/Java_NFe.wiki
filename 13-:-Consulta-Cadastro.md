@@ -24,7 +24,7 @@ Função para Consultar o Cadastro do Contribuinte na Sefaz.
                 // Inicia As Configurações - ver https://github.com/Samuel-Oliveira/Java_NFe/wiki/1-:-Configuracoes
                 Config.iniciaConfiguracoes();
     
-                TRetConsCad retorno = Nfe.consultaCadastro(ConstantesUtil.TIPOS.CNPJ, "XXX");
+                TRetConsCad retorno = Nfe.consultaCadastro(ConstantesUtil.TIPOS.CNPJ, "XXX", Estados.GO);
     
                 if(retorno.getInfCons().getCStat().equals(StatusEnum.CADASTRO_ENCONTRADO.getCodigo())){
                     System.out.println("Razão Social: "+retorno.getInfCons().getInfCad().get(0).getXNome());
