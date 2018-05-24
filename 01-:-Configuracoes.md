@@ -2,26 +2,14 @@
 
 Para executar qualquer função NFe/NFce, deve-se inicializar as Configuração.
 
-## Certificado Digital do Repositorio Do Windows A1 e A3:
+## Certificado Digital 
 
         public static ConfiguracoesIniciaisNfe iniciaConfigurações() throws NfeException {
-		// Certificado Windows
-		Certificado certificado = CertificadoService.listaCertificadosWindows().get(aliasCertificado);
+		Certificado certificado = https://github.com/Samuel-Oliveira/Java_Certificado/wiki
 			
 		return ConfiguracoesIniciaisNfe.iniciaConfiguracoes(Estados.GO , ConstantesUtil.AMBIENTE.HOMOLOGACAO,
 				certificado, "C:\\SRA\\Nfe\\Schemas");
 	}
-
-## Certificado Digital por Arquivo .pfx
-
-	public static ConfiguracoesIniciaisNfe iniciaConfigurações() throws NfeException {
-		// Certificado Arquivo, Parametros: -Caminho Certificado, - Senha
-		Certificado certificado = CertificadoService.certificadoPfx("c:/certificado/certificado.pfx", "123456");
-
-		return ConfiguracoesIniciaisNfe.iniciaConfiguracoes(Estados.GO , ConstantesUtil.AMBIENTE.HOMOLOGACAO,
-				certificado, "C:\\SRA\\Nfe\\Schemas");
-	}
-
 
 ### Para Iniciar as Configurações utilize os Parametros:
 - Código da UF 
