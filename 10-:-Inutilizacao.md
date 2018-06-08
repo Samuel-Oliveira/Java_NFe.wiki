@@ -31,6 +31,14 @@ Função para Inutilizar faixa de números da Nfe.
                 System.out.println("Status:" + infRetorno.getCStat());
                 System.out.println("Motivo:" + infRetorno.getXMotivo());
                 System.out.println("Data:" + infRetorno.getDhRecbto());
+
+                // Criação do ProcInutNfe
+                TProcInutNFe procInutNFe = new TProcInutNFe();
+                procInutNFe.setInutNFe(Nfe.criaObjetoInutilizacao(id, motivo, ConstantesUtil.NFE));
+                procInutNFe.setRetInutNFe(retorno);
+                procInutNFe.setVersao(ConstantesUtil.VERSAO.INUTILIZACAO);
+
+                System.out.println(XmlUtil.objectToXml(procInutNFe));
     
             } catch (CertificadoException | NfeException e) {
                 System.err.println(e.getMessage());
