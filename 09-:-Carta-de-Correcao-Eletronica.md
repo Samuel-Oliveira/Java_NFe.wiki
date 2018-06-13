@@ -75,7 +75,7 @@ Função para Gerar a Carta De Correção Eletrônica.
                 }
     
                 if(!StatusEnum.EVENTO_VINCULADO.getCodigo().equals(retorno.getRetEvento().get(0).getInfEvento().getCStat())){
-                    throw new NfeException("Status:" + retorno.getCStat() + " - Motivo:" + retorno.getXMotivo());
+                    throw new NfeException("Status:" + retorno.getRetEvento().get(0).getInfEvento().getCStat() + " - Motivo:" + retorno.getRetEvento().get(0).getInfEvento().getXMotivo());
                 }
     
                 System.out.println("Status:" + retorno.getRetEvento().get(0).getInfEvento().getCStat());
