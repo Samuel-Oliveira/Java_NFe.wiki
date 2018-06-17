@@ -50,3 +50,7 @@ Exemplo de como pegar o caminho dos xsd em ambiente web utils.SchemasNFeUtils:
 			return urlXsd.getPath();
 		}
 	}
+
+Crédito e Agradecimento aos senhores:
+- https://github.com/andersonscherrrer
+- https://github.com/Xt-Man
