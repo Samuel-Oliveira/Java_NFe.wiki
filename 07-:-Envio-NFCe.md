@@ -38,7 +38,7 @@ Exemplo de Envio da NFC-e.
             try {
     
                 // Inicia As Configurações - ver https://github.com/Samuel-Oliveira/Java_NFe/wiki/1-:-Configuracoes
-                Config.iniciaConfiguracoes();
+                ConfiguracoesNfe config = Config.iniciaConfiguracoes();
     
                 TNFe nfe = new TNFe();
                 InfNFe infNFe = new InfNFe();
@@ -225,11 +225,11 @@ Exemplo de Envio da NFC-e.
                         Base64.getEncoder().encodeToString(enviNFe.getNFe().get(0).getSignature().getSignedInfo().getReference().getDigestValue()),
                         idToken,
                         csc,
-                        WebServiceUtil.getUrl(ConstantesUtil.NFCE, ConstantesUtil.SERVICOS.URL_QRCODE));
+                        WebServiceUtil.getUrl(config ,ConstantesUtil.NFCE, ConstantesUtil.SERVICOS.URL_QRCODE));
     
                 TNFe.InfNFeSupl infNFeSupl = new TNFe.InfNFeSupl();
                 infNFeSupl.setQrCode(qrCode);
-                infNFeSupl.setUrlChave(WebServiceUtil.getUrl(ConstantesUtil.NFCE, ConstantesUtil.SERVICOS.URL_CONSULTANFCE));
+                infNFeSupl.setUrlChave(config ,WebServiceUtil.getUrl(ConstantesUtil.NFCE, ConstantesUtil.SERVICOS.URL_CONSULTANFCE));
                 enviNFe.getNFe().get(0).setInfNFeSupl(infNFeSupl);
     
                 // Envia a Nfe para a Sefaz
