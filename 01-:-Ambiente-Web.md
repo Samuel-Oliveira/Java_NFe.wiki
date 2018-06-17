@@ -2,6 +2,7 @@ O Ambiente Web foi adicionado ao Projeto para evitar erros de Conflito de config
 Para isso, total as chamadas da Classe Nfe foram duplicadas para Classe NfeWeb possibilitando passar as configurações como parâmetro, assim você pode controlar as configurações na sessão.
 
 Exemplo de consulta Status Serviço nfe em ambiente web:
+
     import br.com.samuelweb.certificado.Certificado;
     import br.com.samuelweb.certificado.CertificadoService;
     import br.com.samuelweb.nfe.NfeWeb;
