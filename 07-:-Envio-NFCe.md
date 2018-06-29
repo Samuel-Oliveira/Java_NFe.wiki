@@ -229,7 +229,7 @@ Exemplo de Envio da NFC-e.
     
                 TNFe.InfNFeSupl infNFeSupl = new TNFe.InfNFeSupl();
                 infNFeSupl.setQrCode(qrCode);
-                infNFeSupl.setUrlChave(config ,WebServiceUtil.getUrl(ConstantesUtil.NFCE, ConstantesUtil.SERVICOS.URL_CONSULTANFCE));
+                infNFeSupl.setUrlChave(WebServiceUtil.getUrl(config ,ConstantesUtil.NFCE, ConstantesUtil.SERVICOS.URL_CONSULTANFCE));
                 enviNFe.getNFe().get(0).setInfNFeSupl(infNFeSupl);
     
                 // Envia a Nfe para a Sefaz
