@@ -27,7 +27,7 @@ Função para Cancelar a NFe/NFCe.
             try {
     
                 // Inicia As Configurações - ver https://github.com/Samuel-Oliveira/Java_NFe/wiki/1-:-Configuracoes
-                Config.iniciaConfiguracoes();
+                ConfiguracoesIniciaisNfe config = Config.iniciaConfiguracoes();
     
                 String chave = "XXX";
                 String protocolo = "XXX";
@@ -78,13 +78,10 @@ Função para Cancelar a NFe/NFCe.
                 System.out.println("Motivo:" + retorno.getRetEvento().get(0).getInfEvento().getXMotivo());
                 System.out.println("Data:" + retorno.getRetEvento().get(0).getInfEvento().getDhRegEvento());
     
-                // Cria TProcEventoNFe
-                TProcEvento procEvento = new TProcEvento();
-                procEvento.setVersao("1.00");
-                procEvento.setEvento(enviEvento.getEvento().get(0));
-                procEvento.setRetEvento(retorno.getRetEvento().get(0));
-    
-                System.out.println(XmlUtil.objectToXml(procEvento));
+                //Cria ProCEvento
+               String proc = XmlUtil.criaProcEventoCancelamento(config, enviEvento, retorno.getRetEvento().get(0));
+
+               System.out.println(proc);
     
             } catch (CertificadoException | NfeException | JAXBException e) {
                 System.err.println(e.getMessage());
