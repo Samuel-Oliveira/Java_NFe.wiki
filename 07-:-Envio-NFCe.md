@@ -219,17 +219,17 @@ Exemplo de Envio da NFC-e.
                     idToken,
                     csc,
                     WebServiceUtil.getUrl(config,ConstantesUtil.NFCE, ConstantesUtil.SERVICOS.URL_QRCODE));
-//
-////            //QRCODE OFFLine
-////            String qrCode = NFCeUtil.getCodeQRCodeContingencia(
-////                    infNFe.getId().substring(3),
-////                    config.getAmbiente(),
-////                    ide.getDhEmi(),
-////                    total.getICMSTot().getVNF(),
-////                    Base64.getEncoder().encodeToString(enviNFe.getNFe().get(0).getSignature().getSignedInfo().getReference().getDigestValue()),
-////                    idToken,
-////                    csc,
-////                    WebServiceUtil.getUrl(config,ConstantesUtil.NFCE, ConstantesUtil.SERVICOS.URL_QRCODE));
+
+                    //QRCODE OFFLine
+                    //String qrCode = NFCeUtil.getCodeQRCodeContingencia(
+                    //infNFe.getId().substring(3),
+                    //config.getAmbiente(),
+                    //ide.getDhEmi(),
+                    //total.getICMSTot().getVNF(),
+                    //Base64.getEncoder().encodeToString(enviNFe.getNFe().get(0).getSignature().getSignedInfo().getReference().getDigestValue()),
+                    //idToken,
+                    //csc,
+                    //WebServiceUtil.getUrl(config,ConstantesUtil.NFCE, ConstantesUtil.SERVICOS.URL_QRCODE));
     
                 TNFe.InfNFeSupl infNFeSupl = new TNFe.InfNFeSupl();
                 infNFeSupl.setQrCode(qrCode);
