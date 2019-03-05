@@ -4,11 +4,10 @@ Para executar qualquer função NFe/NFce, deve-se inicializar as Configuração.
 
 ## Certificado Digital 
 
-        public static ConfiguracoesIniciaisNfe iniciaConfigurações() throws NfeException {
+	public ConfiguracoesNfe iniciaConfigurações() throws NfeException {
 		Certificado certificado = https://github.com/Samuel-Oliveira/Java_Certificado/wiki
 			
-		return ConfiguracoesNfe.criarConfiguracoes(EstadosEnum.GO , AmbienteEnum.HOMOLOGACAO,
-                certificado, "C:\\SRA\\Nfe\\Schemas");
+		return ConfiguracoesNfe.criarConfiguracoes(EstadosEnum.GO , AmbienteEnum.HOMOLOGACAO,certificado, "C:\\SRA\\Nfe\\Schemas");
 	}
 
 ### Para Iniciar as Configurações utilize os Parametros:
