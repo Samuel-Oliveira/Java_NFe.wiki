@@ -4,9 +4,7 @@ Função para consultar o Status de Serviço Da Sefaz.
 
     import br.com.swconsultoria.nfe.Nfe;
     import br.com.swconsultoria.nfe.dom.ConfiguracoesNfe;
-    import br.com.swconsultoria.nfe.dom.enuns.AmbienteEnum;
     import br.com.swconsultoria.nfe.dom.enuns.DocumentoEnum;
-    import br.com.swconsultoria.nfe.dom.enuns.EstadosEnum;
     import br.com.swconsultoria.nfe.schema_4.retConsStatServ.TRetConsStatServ;
 
     /**
@@ -16,7 +14,7 @@ Função para consultar o Status de Serviço Da Sefaz.
         public static void main(String[] args) {
             try {
                 // Inicia As Configurações - ver https://github.com/Samuel-Oliveira/Java_NFe/wiki/1-:-Configuracoes
-                Config.iniciaConfiguracoes();
+                ConfiguracoesNfe config = Config.iniciaConfiguracoes();
 
                 //Efetua Consulta
                 TRetConsStatServ retorno = Nfe.statusServico(config, DocumentoEnum.NFE);
