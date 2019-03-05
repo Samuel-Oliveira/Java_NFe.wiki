@@ -2,19 +2,15 @@
 
 Função para Gerar a Carta De Correção Eletrônica.
 		
-    import br.com.samuelweb.certificado.exception.CertificadoException;
-    import br.com.samuelweb.nfe.dom.ConfiguracoesIniciaisNfe;
-    import br.com.samuelweb.nfe.Nfe;
-    import br.com.samuelweb.nfe.exception.NfeException;
-    import br.com.samuelweb.nfe.util.ConstantesUtil;
-    import br.com.samuelweb.nfe.util.Estados;
-    import br.com.samuelweb.nfe.dom.Enum.StatusEnum;
-    import br.com.samuelweb.nfe.util.XmlUtil;
-    import br.inf.portalfiscal.nfe.schema.envcce.TEnvEvento;
-    import br.inf.portalfiscal.nfe.schema.envcce.TProcEvento;
-    import br.inf.portalfiscal.nfe.schema.envcce.TRetEnvEvento;
+    import br.com.swconsultoria.nfe.Nfe;
+    import br.com.swconsultoria.nfe.dom.ConfiguracoesNfe;
+    import br.com.swconsultoria.nfe.dom.Evento;
+    import br.com.swconsultoria.nfe.schema.envcce.TEnvEvento;
+    import br.com.swconsultoria.nfe.schema.envcce.TRetEnvEvento;
+    import br.com.swconsultoria.nfe.util.CartaCorrecaoUtil;
+    import br.com.swconsultoria.nfe.util.RetornoUtil;
     
-    import javax.xml.bind.JAXBException;
+    import java.time.LocalDateTime;
     
     /**
      * @author Samuel Oliveira
@@ -25,73 +21,47 @@ Função para Gerar a Carta De Correção Eletrônica.
         public static void main(String[] args) {
     
             try {
-    
                 // Inicia As Configurações - ver https://github.com/Samuel-Oliveira/Java_NFe/wiki/1-:-Configuracoes
-                Config.iniciaConfiguracoes();
+                ConfiguracoesNfe config = Config.iniciaConfiguracoes();
     
-                String chave = "XXX";
-                String cnpj = "XXX";
-                String sequencia = "XXX";
-                String motivo = "XXX";
+                //Agora o evento pode aceitar uma lista de cancelaemntos para envio em Lote.
+                //Para isso Foi criado o Objeto Cancela
+                Evento cce = new Evento();
+                //Informe a chave da Nota a ser feita a CArta de Correção
+                cce.setChave("XXX");
+                //Informe o CNPJ do emitente
+                cce.setCnpj("XXX");
+                //Informe o Texto da Carta de Correção
+                cce.setMotivo("Teste de Carta de Correção");
+                //Informe a data da Carta de Correção
+                cce.setDataEvento(LocalDateTime.now());
+                //Informe a sequencia do Evento
+                cce.setSequencia(1);
     
-                String id = "ID" + ConstantesUtil.EVENTO.CCE + chave + (sequencia.length() < 2 ? "0" + sequencia : sequencia);
+                // Monta o Evento
+                TEnvEvento envEvento = CartaCorrecaoUtil.montaCCe(cce,config);
     
-                TEnvEvento envEvento = new TEnvEvento();
-                envEvento.setVersao(ConstantesUtil.VERSAO.EVENTO_CCE);
-                envEvento.setIdLote("1");
+                //Envia a CCe
+                TRetEnvEvento retorno = Nfe.cce(config, envEvento, true);
     
-                br.inf.portalfiscal.nfe.schema.envcce.TEvento evento = new br.inf.portalfiscal.nfe.schema.envcce.TEvento();
-                evento.setVersao(ConstantesUtil.VERSAO.EVENTO_CCE);
+                //Valida o Retorno do Carta de Correção
+                RetornoUtil.validaCartaCorrecao(retorno);
     
-                br.inf.portalfiscal.nfe.schema.envcce.TEvento.InfEvento infEvento = new br.inf.portalfiscal.nfe.schema.envcce.TEvento.InfEvento();
-                infEvento.setId(id);
-                infEvento.setCOrgao(config.getEstado().getCodigoIbge());
-                infEvento.setTpAmb(config.getAmbiente());
+                //Resultado
+                System.out.println();
+                retorno.getRetEvento().forEach( resultado -> {
+                    System.out.println("# Chave: " + resultado.getInfEvento().getChNFe());
+                    System.out.println("# Status: " + resultado.getInfEvento().getCStat() + " - " + resultado.getInfEvento().getXMotivo());
+                    System.out.println("# Protocolo: " + resultado.getInfEvento().getNProt());
+                });
     
-                infEvento.setCNPJ(cnpj);
-                infEvento.setChNFe(chave);
+                //Cria ProcEvento da CCe
+                String proc = CartaCorrecaoUtil.criaProcEventoCCe(config, envEvento, retorno);
+                System.out.println();
+                System.out.println("# ProcEvento : " + proc);
     
-                // Altere a Data
-                infEvento.setDhEvento(XmlUtil.dataNfe());
-                infEvento.setTpEvento(ConstantesUtil.EVENTO.CCE);
-                infEvento.setNSeqEvento(sequencia);
-                infEvento.setVerEvento(ConstantesUtil.VERSAO.EVENTO_CCE);
-    
-                br.inf.portalfiscal.nfe.schema.envcce.TEvento.InfEvento.DetEvento detEvento = new br.inf.portalfiscal.nfe.schema.envcce.TEvento.InfEvento.DetEvento();
-                detEvento.setVersao(ConstantesUtil.VERSAO.EVENTO_CCE);
-                detEvento.setDescEvento("Carta de Correcao");
-    
-                // Informe a Correção
-                detEvento.setXCorrecao(motivo);
-                detEvento.setXCondUso("A Carta de Correcao e disciplinada pelo paragrafo 1o-A do art. 7o do Convenio S/N, de 15 de dezembro de 1970 e pode ser utilizada para regularizacao de erro ocorrido na emissao de documento fiscal, desde que o erro nao esteja relacionado com: I - as variaveis que determinam o valor do imposto tais como: base de calculo, aliquota, diferenca de preco, quantidade, valor da operacao ou da prestacao; II - a correcao de dados cadastrais que implique mudanca do remetente ou do destinatario; III - a data de emissao ou de saida.");
-                infEvento.setDetEvento(detEvento);
-                evento.setInfEvento(infEvento);
-                envEvento.getEvento().add(evento);
-    
-                TRetEnvEvento retorno = Nfe.cce(envEvento, false, ConstantesUtil.NFE);
-    
-                if(!StatusEnum.LOTE_EVENTO_PROCESSADO.getCodigo().equals(retorno.getCStat())){
-                    throw new NfeException("Status:" + retorno.getCStat() + " - Motivo:" + retorno.getXMotivo());
-                }
-    
-                if(!StatusEnum.EVENTO_VINCULADO.getCodigo().equals(retorno.getRetEvento().get(0).getInfEvento().getCStat())){
-                    throw new NfeException("Status:" + retorno.getRetEvento().get(0).getInfEvento().getCStat() + " - Motivo:" + retorno.getRetEvento().get(0).getInfEvento().getXMotivo());
-                }
-    
-                System.out.println("Status:" + retorno.getRetEvento().get(0).getInfEvento().getCStat());
-                System.out.println("Motivo:" + retorno.getRetEvento().get(0).getInfEvento().getXMotivo());
-                System.out.println("Data:" + retorno.getRetEvento().get(0).getInfEvento().getDhRegEvento());
-    
-                // Criação do ProcEventoNFe
-                TProcEvento procEvento = new TProcEvento();
-                procEvento.setEvento(envEvento.getEvento().get(0));
-                procEvento.setRetEvento(retorno.getRetEvento().get(0));
-                procEvento.setVersao(ConstantesUtil.VERSAO.EVENTO_CCE);
-    
-                String xmlProcEventoNfe = XmlUtil.objectToXml(procEvento);
-                System.out.println(xmlProcEventoNfe);
-    
-            } catch (CertificadoException | NfeException | JAXBException e) {
+            } catch (Exception e) {
+                System.err.println();
                 System.err.println(e.getMessage());
             }
     
