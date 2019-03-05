@@ -2,43 +2,42 @@
 
 Função para Consultar o Cadastro do Contribuinte na Sefaz.
 
-    import br.com.samuelweb.certificado.exception.CertificadoException;
-    import br.com.samuelweb.nfe.Nfe;
-    import br.com.samuelweb.nfe.dom.ConfiguracoesIniciaisNfe;
-    import br.com.samuelweb.nfe.dom.Enum.StatusEnum;
-    import br.com.samuelweb.nfe.exception.NfeException;
-    import br.com.samuelweb.nfe.util.ConstantesUtil;
-    import br.com.samuelweb.nfe.util.Estados;
-    import br.inf.portalfiscal.nfe.schema.retConsCad.TRetConsCad;
+    import br.com.swconsultoria.nfe.Nfe;
+    import br.com.swconsultoria.nfe.dom.ConfiguracoesNfe;
+    import br.com.swconsultoria.nfe.dom.enuns.EstadosEnum;
+    import br.com.swconsultoria.nfe.dom.enuns.PessoaEnum;
+    import br.com.swconsultoria.nfe.schema.retConsCad.TRetConsCad;
+    import br.com.swconsultoria.nfe.util.RetornoUtil;
     
     /**
      * @author Samuel Oliveira
      *
      */
     public class ConsultaCadastroTeste {
-    
         public static void main(String[] args) {
-            
             try {
-    
                 // Inicia As Configurações - ver https://github.com/Samuel-Oliveira/Java_NFe/wiki/1-:-Configuracoes
-                Config.iniciaConfiguracoes();
+                ConfiguracoesNfe config = Config.iniciaConfiguracoes();
     
-                TRetConsCad retorno = Nfe.consultaCadastro(ConstantesUtil.TIPOS.CNPJ, "XXX", Estados.GO);
+                //Envia a Consulta
+                TRetConsCad retorno = Nfe.consultaCadastro(config, PessoaEnum.JURIDICA, "XXX", EstadosEnum.GO);
     
-                if(retorno.getInfCons().getCStat().equals(StatusEnum.CADASTRO_ENCONTRADO.getCodigo())){
-                    System.out.println("Razão Social: "+retorno.getInfCons().getInfCad().get(0).getXNome());
-                    System.out.println("Cnpj:"+retorno.getInfCons().getInfCad().get(0).getCNPJ());
-                    System.out.println("Ie:"+retorno.getInfCons().getInfCad().get(0).getIE());
-                }else{
-                    System.err.println(retorno.getInfCons().getCStat()+" - " +retorno.getInfCons().getXMotivo());
-                }
+                //Valida o Retorno da Consulta Cadastro
+                RetornoUtil.validaConsultaCadastro(retorno);
     
+                //Resultado
+                System.out.println();
+                System.out.println("# Status: " + retorno.getInfCons().getCStat() + " - " + retorno.getInfCons().getXMotivo());
+                System.out.println();
+                retorno.getInfCons().getInfCad().forEach( cadastro -> {
+                    System.out.println("# Razão Social: " + cadastro.getXNome());
+                    System.out.println("# Cnpj: " + cadastro.getCNPJ());
+                    System.out.println("# Ie: " + cadastro.getIE());
+                });
     
-            } catch (NfeException | CertificadoException e) {
-                System.out.println(e.getMessage());
+            } catch (Exception e) {
+                System.err.println();
+                System.err.println(e.getMessage());
             }
-    
         }
-    
     }
