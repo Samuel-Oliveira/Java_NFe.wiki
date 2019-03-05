@@ -4,15 +4,14 @@ Meu nome é Samuel Oliveira, sou desenvolvedor Java a 8 Anos e atualmente trabal
 
 ## **Tutoriais**
 
-- **01a - Configurações** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/01-:-Configuracoes
-- **01b - Configurações Ambiente Web** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/01-:-Ambiente-Web
+- **01 - Configurações** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/01-:-Configuracoes
 - **02 - Status Serviço Sefaz** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/02-:-Status-Servico-Sefaz
 - **03 - Consulta Situação Nfe** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/03-:-Consulta-Situacao-Nfe
-- **04 - Envio Nfe Síncrono** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/04-:-Envio-Nfe-Sincrono
-- **05 - Envio Nfe Assíncrono** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/05-:-Envio-Nfe-Assincrono
-- **06 - Envio com Arquivo XML** :https://github.com/Samuel-Oliveira/Java_NFe/wiki/06-:-Envio-com--Arquivo-XML
-- **07 - Envio NFCe** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/07-:-Envio-NFCe
-- **08 - Cancelamento** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/08-:-Cancelamento
+- **04 - Envio Nfe** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/04-:-Envio-Nfe
+- **05 - Envio com Arquivo XML** :https://github.com/Samuel-Oliveira/Java_NFe/wiki/05-:-Envio-com--Arquivo-XML
+- **06 - Envio NFCe** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/06-:-Envio-NFCe
+- **07 - Cancelamento** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/07-:-Cancelamento
+- **08 - Cancelamento Substituicao** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/08-:-Cancelamento-Substitui%C3%A7%C3%A3o
 - **09 - CCE** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/09-:-Carta-de-Correcao-Eletronica
 - **10 - Inutilização** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/10-:-Inutilizacao
 - **11 - Manifestacao Nfe** : https://github.com/Samuel-Oliveira/Java_NFe/wiki/11-:-Manifestacao-Nfe
