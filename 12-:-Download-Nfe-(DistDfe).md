@@ -1,17 +1,12 @@
 # **Download Nfe Por NSU e Chave**
 
-    import br.com.samuelweb.certificado.exception.CertificadoException;
-    import br.com.samuelweb.nfe.dom.ConfiguracoesIniciaisNfe;
-    import br.com.samuelweb.nfe.Nfe;
-    import br.com.samuelweb.nfe.exception.NfeException;
-    import br.com.samuelweb.nfe.util.ConstantesUtil;
-    import br.com.samuelweb.nfe.util.Estados;
-    import br.com.samuelweb.nfe.dom.Enum.StatusEnum;
-    import br.com.samuelweb.nfe.util.XmlUtil;
-    import br.inf.portalfiscal.nfe.schema.retdistdfeint.RetDistDFeInt;
-    import br.inf.portalfiscal.nfe.schema.retdistdfeint.RetDistDFeInt.LoteDistDFeInt.DocZip;
+    import br.com.swconsultoria.nfe.Nfe;
+    import br.com.swconsultoria.nfe.dom.ConfiguracoesNfe;
+    import br.com.swconsultoria.nfe.dom.enuns.*;
+    import br.com.swconsultoria.nfe.schema.retdistdfeint.RetDistDFeInt;
+    import br.com.swconsultoria.nfe.schema.retdistdfeint.RetDistDFeInt.LoteDistDFeInt.DocZip;
+    import br.com.swconsultoria.nfe.util.XmlNfeUtil;
     
-    import java.io.IOException;
     import java.util.List;
     
     /**
@@ -21,52 +16,57 @@
     public class DistribuicaoDFeTeste {
     
         public static void main(String[] args) {
-    
             try {
-                // Inicia As Configurações - ver https://github.com/Samuel-Oliveira/Java_NFe/wiki/1-:-Configuracoes
-                Config.iniciaConfiguracoes();
+                // Inicia As Configurações
+                ConfiguracoesNfe config = ConfiguracaoTeste.iniciaConfiguracoes(EstadosEnum.GO, AmbienteEnum.PRODUCAO);
     
-                RetDistDFeInt retorno = consultaNsu();
-    //			RetDistDFeInt retorno = consultaChave();
+                //Informe o CNPJ Do Destinatario (Deve ser o Mesmo do Certificado)
+                String cnpj = "XXX";
     
-                System.out.println("Status:" + retorno.getCStat());
-                System.out.println("Motivo:" + retorno.getXMotivo());
-                System.out.println("NSU:" + retorno.getUltNSU());
-                System.out.println("Max NSU:" + retorno.getMaxNSU());
+                RetDistDFeInt retorno;
     
-                if(StatusEnum.DOC_LOCALIZADO_PARA_DESTINATARIO.getCodigo().equals(retorno.getCStat())){
+                //Para Consulta Via CHAVE
+    //                String chave = "35170843283811001202550010046314601229130549";
+    //                retorno = Nfe.distribuicaoDfe(PessoaEnum.JURIDICA, cnpj, ConsultaDFeEnum.CHAVE, chave);
     
+                //Para Consulta Via NSU
+                String nsu = "000000000000000";
+                retorno = Nfe.distribuicaoDfe(config, PessoaEnum.JURIDICA, cnpj, ConsultaDFeEnum.NSU, nsu);
+    
+                if (StatusEnum.DOC_LOCALIZADO_PARA_DESTINATARIO.getCodigo().equals(retorno.getCStat())) {
+                    System.out.println();
+                    System.out.println("# Status: " + retorno.getCStat() + " - " + retorno.getXMotivo());
+                    System.out.println("# NSU Atual: " + retorno.getUltNSU());
+                    System.out.println("# Max NSU: " + retorno.getMaxNSU());
+                    System.out.println("# Max NSU: " + retorno.getMaxNSU());
+    
+                    //Aqui Recebe a Lista De XML (No Maximo 50 por Consulta)
                     List<DocZip> listaDoc = retorno.getLoteDistDFeInt().getDocZip();
-    
-                    System.out.println("Encontrado " + listaDoc.size() + " Notas.");
                     for (DocZip docZip : listaDoc) {
-                        System.out.println("Schema: " + docZip.getSchema());
-                        System.out.println("NSU:" + docZip.getNSU());
-                        System.out.println("XML: " + XmlUtil.gZipToXml(docZip.getValue()));
+                        System.out.println();
+                        System.out.println("# Schema: " + docZip.getSchema());
+                        switch (docZip.getSchema()) {
+                            case "resNFe_v1.01.xsd":
+                                System.out.println("# Este é o XML em resumo, deve ser feito a Manifestação para o Objeter o XML Completo.");
+                                break;
+                            case "procNFe_v4.00.xsd":
+                                System.out.println("# XML Completo.");
+                                break;
+                            case "procEventoNFe_v1.00.xsd":
+                                System.out.println("# XML Evento.");
+                                break;
+                        }
+                        //Transforma o GZip em XML
+                        String xml = XmlNfeUtil.gZipToXml(docZip.getValue());
+                        System.out.println("# XML: " + xml);
                     }
+                } else {
+                    System.out.println();
+                    System.out.println("# Status: " + retorno.getCStat() + " - " + retorno.getXMotivo());
                 }
-    
-            } catch (NfeException | IOException | CertificadoException e) {
-                System.out.println("Erro:" + e.getMessage());
+            } catch (Exception e) {
+                System.err.println();
+                System.err.println("# Erro: "+e.getMessage());
             }
-    
         }
-    
-        public static RetDistDFeInt consultaNsu() throws NfeException {
-    
-            String cnpj = "XXX";
-            String nsu = "000000000000000";
-    
-            return Nfe.distribuicaoDfe(ConstantesUtil.TIPOS.CNPJ, cnpj , ConstantesUtil.TIPOS.NSU , nsu);
-    
-        }
-        public static RetDistDFeInt consultaChave() throws NfeException {
-    
-            String cnpj = "XXX";
-            String chave = "XXX";
-    
-            return Nfe.distribuicaoDfe(ConstantesUtil.TIPOS.CNPJ, cnpj , ConstantesUtil.TIPOS.CHAVE , chave);
-    
-        }
-    
     }
