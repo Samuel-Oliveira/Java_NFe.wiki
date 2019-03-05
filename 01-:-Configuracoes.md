@@ -7,13 +7,13 @@ Para executar qualquer função NFe/NFce, deve-se inicializar as Configuração.
         public static ConfiguracoesIniciaisNfe iniciaConfigurações() throws NfeException {
 		Certificado certificado = https://github.com/Samuel-Oliveira/Java_Certificado/wiki
 			
-		return ConfiguracoesIniciaisNfe.iniciaConfiguracoes(Estados.GO , ConstantesUtil.AMBIENTE.HOMOLOGACAO,
-				certificado, "C:\\SRA\\Nfe\\Schemas");
+		return ConfiguracoesNfe.criarConfiguracoes(EstadosEnum.GO , AmbienteEnum.HOMOLOGACAO,
+                certificado, "C:\\SRA\\Nfe\\Schemas");
 	}
 
 ### Para Iniciar as Configurações utilize os Parametros:
-- Código da UF 
-- Ambiente (1 - Produção, 2 - Homologação) 
+- EstadosEnum 
+- AmbienteEnum
 - Certificado
 - Caminho da pasta que se encontra os Schemas Xsd
 
