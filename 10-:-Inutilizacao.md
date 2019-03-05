@@ -2,13 +2,17 @@
 
 Função para Inutilizar faixa de números da Nfe.
 
-    import br.com.samuelweb.certificado.exception.CertificadoException;
-    import br.com.samuelweb.nfe.Nfe;
-    import br.com.samuelweb.nfe.dom.ConfiguracoesIniciaisNfe;
-    import br.com.samuelweb.nfe.exception.NfeException;
-    import br.com.samuelweb.nfe.util.ConstantesUtil;
-    import br.com.samuelweb.nfe.util.Estados;
-    import br.inf.portalfiscal.nfe.schema_4.inutNFe.TRetInutNFe;
+    import br.com.swconsultoria.nfe.Nfe;
+    import br.com.swconsultoria.nfe.dom.ConfiguracoesNfe;
+    import br.com.swconsultoria.nfe.dom.enuns.AmbienteEnum;
+    import br.com.swconsultoria.nfe.dom.enuns.DocumentoEnum;
+    import br.com.swconsultoria.nfe.dom.enuns.EstadosEnum;
+    import br.com.swconsultoria.nfe.schema_4.inutNFe.TInutNFe;
+    import br.com.swconsultoria.nfe.schema_4.inutNFe.TRetInutNFe;
+    import br.com.swconsultoria.nfe.util.InutilizacaoUtil;
+    import br.com.swconsultoria.nfe.util.RetornoUtil;
+    
+    import java.time.LocalDateTime;
     
     /**
      * @author Samuel Oliveira
@@ -20,30 +24,43 @@ Função para Inutilizar faixa de números da Nfe.
     
             try {
     
-                // Inicia As Configurações - ver https://github.com/Samuel-Oliveira/Java_NFe/wiki/1-:-Configuracoes
-                Config.iniciaConfiguracoes();
+                /// Inicia As Configurações
+                ConfiguracoesNfe config = ConfiguracaoTeste.iniciaConfiguracoes(EstadosEnum.GO, AmbienteEnum.HOMOLOGACAO);
     
-                String id = "XXXXX";
-                String motivo = "XXXX";
+                //Informe o CNPJ do emitente
+                String cnpj = "XXX";
+                //Informe a serie
+                int serie = 1;
+                //Informe a numeracao Inicial
+                int numeroInicial = XXX;
+                //Informe a numeracao Final
+                int numeroFinal = XXX;
+                //Informe a Justificativa da Inutilizacao
+                String justificativa = "Teste de Inutilização";
+                //Informe a data do Cancelamento
+                LocalDateTime dataCancelamento = LocalDateTime.now();
     
-                TRetInutNFe retorno = Nfe.inutilizacao(id, motivo, ConstantesUtil.NFE, true);
-                TRetInutNFe.InfInut infRetorno = retorno.getInfInut();
-                System.out.println("Status:" + infRetorno.getCStat());
-                System.out.println("Motivo:" + infRetorno.getXMotivo());
-                System.out.println("Data:" + infRetorno.getDhRecbto());
-
-                // Criação do ProcInutNfe
-                TProcInutNFe procInutNFe = new TProcInutNFe();
-                procInutNFe.setInutNFe(Nfe.criaObjetoInutilizacao(id, motivo, ConstantesUtil.NFE));
-                procInutNFe.setRetInutNFe(retorno);
-                procInutNFe.setVersao(ConstantesUtil.VERSAO.INUTILIZACAO);
-
-                System.out.println(XmlUtil.objectToXml(procInutNFe));
+                //MOnta Inutilização
+                TInutNFe inutNFe = InutilizacaoUtil.montaInutilizacao(DocumentoEnum.NFE,cnpj,serie,numeroInicial,numeroFinal,justificativa,dataCancelamento,config);
     
-            } catch (CertificadoException | NfeException e) {
+                //Envia Inutilização
+                TRetInutNFe retorno = Nfe.inutilizacao(config,inutNFe, DocumentoEnum.NFE,true);
+    
+                //Valida o Retorno da Inutilização
+                RetornoUtil.validaInutilizacao(retorno);
+    
+                //Resultado
+                System.out.println();
+                System.out.println("# Status: " + retorno.getInfInut().getCStat() + " - " + retorno.getInfInut().getXMotivo());
+                System.out.println("# Protocolo: " + retorno.getInfInut().getNProt());
+    
+                //Cria ProcEvento da Inutilização
+                String proc = InutilizacaoUtil.criaProcInutilizacao(config,inutNFe, retorno);
+                System.out.println();
+                System.out.println("# ProcInutilizacao : " + proc);
+    
+            } catch (Exception e) {
                 System.err.println(e.getMessage());
             }
-    
         }
-    
     }
