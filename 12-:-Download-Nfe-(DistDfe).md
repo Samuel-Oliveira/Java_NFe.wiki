@@ -17,8 +17,8 @@
     
         public static void main(String[] args) {
             try {
-                // Inicia As Configurações
-                ConfiguracoesNfe config = ConfiguracaoTeste.iniciaConfiguracoes(EstadosEnum.GO, AmbienteEnum.PRODUCAO);
+                // Inicia As Configurações - ver https://github.com/Samuel-Oliveira/Java_NFe/wiki/1-:-Configuracoes
+                ConfiguracoesNfe config = Config.iniciaConfiguracoes();
     
                 //Informe o CNPJ Do Destinatario (Deve ser o Mesmo do Certificado)
                 String cnpj = "XXX";
