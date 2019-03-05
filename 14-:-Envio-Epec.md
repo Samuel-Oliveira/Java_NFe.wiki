@@ -1,100 +1,69 @@
-    import br.com.samuelweb.certificado.exception.CertificadoException;
-    import br.com.samuelweb.nfe.Nfe;
-    import br.com.samuelweb.nfe.dom.ConfiguracoesIniciaisNfe;
-    import br.com.samuelweb.nfe.dom.Enum.StatusEnum;
-    import br.com.samuelweb.nfe.exception.NfeException;
-    import br.com.samuelweb.nfe.util.ConstantesUtil;
-    import br.com.samuelweb.nfe.util.Estados;
-    import br.com.samuelweb.nfe.util.XmlUtil;
-    import br.inf.portalfiscal.nfe.schema.envEpec.*;
+    import br.com.swconsultoria.nfe.Nfe;
+    import br.com.swconsultoria.nfe.dom.ConfiguracoesNfe;
+    import br.com.swconsultoria.nfe.dom.Evento;
+    import br.com.swconsultoria.nfe.dom.EventoEpec;
+    import br.com.swconsultoria.nfe.dom.enuns.EstadosEnum;
+    import br.com.swconsultoria.nfe.schema.envEpec.TEnvEvento;
+    import br.com.swconsultoria.nfe.schema.envEpec.TRetEnvEvento;
+    import br.com.swconsultoria.nfe.util.EpecUtil;
+    import br.com.swconsultoria.nfe.util.RetornoUtil;
     
-    import javax.xml.bind.JAXBException;
+    import java.time.LocalDateTime;
     
     /**
      * @author Samuel Oliveira
      */
     public class EpecTeste {
-    
         public static void main(String[] args) {
-    
             try {
+                // Inicia As Configurações - ver https://github.com/Samuel-Oliveira/Java_NFe/wiki/1-:-Configuracoes
+                ConfiguracoesNfe config = Config.iniciaConfiguracoes();
     
-                // Inicia As Configurações
-                ConfiguracoesIniciaisNfe config = Config.iniciaConfigurações(Estados.GO, ConstantesUtil.AMBIENTE.HOMOLOGACAO);
+                //Agora o evento pode aceitar uma lista de cancelaemntos para envio em Lote.
+                //Para isso Foi criado o Objeto Epec
+                Evento epec = new Evento();
+                //Informe a chave da Epec
+                epec.setChave("52190310732644000128550010000125491000125491");
+                //Informe o CNPJ do emitente
+                epec.setCnpj("10732644000128");
+                //Informe a data do EPEC
+                epec.setDataEvento(LocalDateTime.now());
+                //Preenche os Dados do Evento EPEC
+                EventoEpec eventoEpec = new EventoEpec();
+                eventoEpec.setCnpjDestinatario("X");
+                eventoEpec.setvST("X");
+                eventoEpec.setvNF("X");
+                eventoEpec.setvICMS("X");
+                eventoEpec.setTipoNF("X");
+                eventoEpec.setIeEmitente("X");
+                eventoEpec.setIeDestinatario("X");
+                eventoEpec.setEstadoDestinatario(EstadosEnum.GO);
+                epec.setEventoEpec(eventoEpec);
     
-                String chave = "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
-                String cnpj = "99999999999998";
+                //Monta o Evento de Cancelamento
+                TEnvEvento enviEvento = EpecUtil.montaEpec(epec,config);
     
-                String id = "ID" + ConstantesUtil.EVENTO.EPEC + chave + "01";
+                //Envia Evento EPEC
+                TRetEnvEvento retorno = Nfe.enviarEpec(config, enviEvento, true);
     
-                TEnvEvento enviEvento = new TEnvEvento();
-                enviEvento.setVersao(ConstantesUtil.VERSAO.EVENTO_EPEC);
-                enviEvento.setIdLote("1");
+                //Valida o Retorno do Cancelamento
+                RetornoUtil.validaEpec(retorno);
     
-                TEvento eventoEpec = new TEvento();
-                eventoEpec.setVersao(ConstantesUtil.VERSAO.EVENTO_EPEC);
+                //Resultado
+                System.out.println();
+                retorno.getRetEvento().forEach( resultado -> {
+                    System.out.println("# Chave: " + resultado.getInfEvento().getChNFe());
+                    System.out.println("# Status: " + resultado.getInfEvento().getCStat() + " - " + resultado.getInfEvento().getXMotivo());
+                    System.out.println("# Protocolo: " + resultado.getInfEvento().getNProt());
+                });
+                //Cria ProcEvento de Cacnelamento
+                String proc = EpecUtil.criaProcEventoEpec(config, enviEvento, retorno);
+                System.out.println();
+                System.out.println("# ProcEvento : " + proc);
     
-                TEvento.InfEvento infoEvento = new TEvento.InfEvento();
-                infoEvento.setId(id);
-                infoEvento.setCOrgao(String.valueOf(config.getEstado().getCodigoIbge()));
-                infoEvento.setTpAmb(config.getAmbiente());
-                infoEvento.setCNPJ(cnpj);
-                infoEvento.setChNFe(chave);
-                infoEvento.setDhEvento(XmlUtil.dataNfe());
-                infoEvento.setTpEvento(ConstantesUtil.EVENTO.EPEC);
-                infoEvento.setNSeqEvento("1");
-                infoEvento.setVerEvento(ConstantesUtil.VERSAO.EVENTO_EPEC);
-    
-                TEvento.InfEvento.DetEvento detEvento = new TEvento.InfEvento.DetEvento();
-                detEvento.setVersao(ConstantesUtil.VERSAO.EVENTO_EPEC);
-                detEvento.setDescEvento("EPEC");
-                detEvento.setCOrgaoAutor(String.valueOf(config.getEstado().getCodigoIbge()));
-                detEvento.setTpAutor("1");
-                detEvento.setVerAplic("1.0.0");
-                detEvento.setDhEmi(XmlUtil.dataNfe());
-                detEvento.setTpNF("1");
-                detEvento.setIE("XXXXXXX");
-    
-                TEvento.InfEvento.DetEvento.Dest dest = new TEvento.InfEvento.DetEvento.Dest();
-                dest.setUF(TUf.GO);
-                dest.setCNPJ("99999999999999");
-                dest.setIE("XXXXXXXXXXXX");
-                dest.setVNF("100.00");
-                dest.setVICMS("0.00");
-                dest.setVST("0.00");
-                detEvento.setDest(dest);
-    
-                infoEvento.setDetEvento(detEvento);
-                eventoEpec.setInfEvento(infoEvento);
-                enviEvento.getEvento().add(eventoEpec);
-    
-                TRetEnvEvento retorno = Nfe.enviarEpec(enviEvento, false, ConstantesUtil.NFE);
-    
-                if (!StatusEnum.LOTE_EVENTO_PROCESSADO.getCodigo().equals(retorno.getCStat())) {
-                    throw new NfeException("Status:" + retorno.getCStat() + " - Motivo:" + retorno.getXMotivo());
-    
-                }
-    
-                if (!StatusEnum.EVENTO_REGISTRADO_NAO_VINCULADO.getCodigo().equals(retorno.getRetEvento().get(0).getInfEvento().getCStat())) {
-                    throw new NfeException("Status:" + retorno.getRetEvento().get(0).getInfEvento().getCStat() + " - Motivo:" + retorno.getRetEvento().get(0).getInfEvento().getXMotivo());
-                }
-    
-                System.out.println("Status:" + retorno.getRetEvento().get(0).getInfEvento().getCStat());
-                System.out.println("Motivo:" + retorno.getRetEvento().get(0).getInfEvento().getXMotivo());
-                System.out.println("Data:" + retorno.getRetEvento().get(0).getInfEvento().getDhRegEvento());
-    
-                // Cria TProcEventoNFe
-                TProcEvento procEvento = new TProcEvento();
-                procEvento.setVersao("1.00");
-                procEvento.setEvento(enviEvento.getEvento().get(0));
-                procEvento.setRetEvento(retorno.getRetEvento().get(0));
-    
-                System.out.println(XmlUtil.objectToXml(procEvento));
-    
-            } catch (CertificadoException | NfeException | JAXBException e) {
-                System.err.println(e.getMessage());
+            } catch (Exception e) {
+                System.err.println();
+                System.err.println("# Erro: "+e.getMessage());
             }
-    
         }
-    
     }
