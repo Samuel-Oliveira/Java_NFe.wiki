@@ -323,14 +323,9 @@ Exemplo de Envio da Nfe Sincrono
             cofinsAliq.setVCOFINS("0.99");
             cofins.setCOFINSAliq(cofinsAliq);
     
-            JAXBElement<ICMS> icmsElement = new JAXBElement<ICMS>(new QName("ICMS"), ICMS.class, icms);
-            imposto.getContent().add(icmsElement);
-    
-            JAXBElement<PIS> pisElement = new JAXBElement<PIS>(new QName("PIS"), PIS.class, pis);
-            imposto.getContent().add(pisElement);
-    
-            JAXBElement<COFINS> cofinsElement = new JAXBElement<COFINS>(new QName("COFINS"), COFINS.class, cofins);
-            imposto.getContent().add(cofinsElement);
+            imposto.getContent().add(new ObjectFactory().createTNFeInfNFeDetImpostoICMS(icms));
+            imposto.getContent().add(new ObjectFactory().createTNFeInfNFeDetImpostoPIS(pis));
+            imposto.getContent().add(new ObjectFactory().createTNFeInfNFeDetImpostoCOFINS(cofins));
     
             return imposto;
         }
