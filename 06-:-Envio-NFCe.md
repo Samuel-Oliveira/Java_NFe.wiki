@@ -98,6 +98,9 @@ Exemplo de Envio da NFC-e.
                 enviNFe.setIndSinc("1");
                 enviNFe.getNFe().add(nfe);
     
+                // Monta e Assina o XML
+                enviNFe = Nfe.montaNfe(config, enviNFe, true);
+
                 //Monta QRCode
                 String qrCode = preencheQRCode(enviNFe,config,idToken,csc);
     
@@ -105,9 +108,6 @@ Exemplo de Envio da NFC-e.
                 infNFeSupl.setQrCode(qrCode);
                 infNFeSupl.setUrlChave(WebServiceUtil.getUrl(config, DocumentoEnum.NFCE, ServicosEnum.URL_CONSULTANFCE));
                 enviNFe.getNFe().get(0).setInfNFeSupl(infNFeSupl);
-    
-                // Monta e Assina o XML
-                enviNFe = Nfe.montaNfe(config, enviNFe, true);
     
                 // Envia a Nfe para a Sefaz
                 TRetEnviNFe retorno = Nfe.enviarNfe(config, enviNFe, DocumentoEnum.NFE);
