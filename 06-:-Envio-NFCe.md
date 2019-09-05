@@ -110,7 +110,7 @@ Exemplo de Envio da NFC-e.
                 enviNFe.getNFe().get(0).setInfNFeSupl(infNFeSupl);
     
                 // Envia a Nfe para a Sefaz
-                TRetEnviNFe retorno = Nfe.enviarNfe(config, enviNFe, DocumentoEnum.NFE);
+                TRetEnviNFe retorno = Nfe.enviarNfe(config, enviNFe, DocumentoEnum.NFCE);
     
                 //Valida se o Retorno é Assincrono
                 if (RetornoUtil.isRetornoAssincrono(retorno)) {
