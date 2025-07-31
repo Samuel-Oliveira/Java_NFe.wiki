@@ -3,7 +3,7 @@
 Para evitar conflito com bibliotecas internas, as bibliotecas de impressao estão como Provided. 
 Entao caso não use jasper no seu projeto, para imprimir vc deve adicionar as libs:
 
-<dependency>
+        <dependency>
             <groupId>net.sf.jasperreports</groupId>
             <artifactId>jasperreports</artifactId>
             <version>6.20.6</version>
